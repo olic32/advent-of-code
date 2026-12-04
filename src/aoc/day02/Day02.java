@@ -90,6 +90,9 @@ public class Day02 implements Day {
 
         //start at red!!!
 
+        //for each character, look through the remaining until we find the highest. if we find 6, break early
+        // 'move' the character we found to next in the list, then move onto that character and do the same again until we rech the end????
+
 
 
         String arranged = input;
