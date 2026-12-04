@@ -3,7 +3,7 @@ package aoc.day02;
 import aoc.Day;
 import aoc.Runner;
 
-import java.util.Arrays;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
@@ -85,19 +85,33 @@ public class Day02 implements Day {
 
     public String rearrangeForDistance(String input) {
 
-        //take our input string
-        //break it into a list as before
+        List<String> charList = new ArrayList<>(List.of(input.strip().split("")));
 
-        //start at red!!!
+        String current = "r";
 
-        //for each character, look through the remaining until we find the highest. if we find 6, break early
-        // 'move' the character we found to next in the list, then move onto that character and do the same again until we rech the end????
+        for (int i = 0; i < charList.size(); i ++) {
+            var currentHighest = 0;
+            var foundIndex = i;
+
+
+            for (int j = i; j < charList.size(); j++ ) {
+
+                var thisDistance = getDistanceBetweenTwo(current, charList.get(j));
+
+                if (thisDistance > currentHighest) {
+                    currentHighest = thisDistance;
+                    foundIndex = j;
+                }
+
+            }
 
 
 
-        String arranged = input;
-
-        return arranged;
+            var movedElement = charList.remove(foundIndex);
+            charList.add(i, movedElement);
+            current = movedElement;
+        }
+        return String.join("", charList);
     }
 }
 
