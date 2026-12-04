@@ -31,6 +31,16 @@ public final class Runner {
         time("Part 2", day::part2, input);
     }
 
+    /** Reads a file from a day's folder, e.g. readInput(Day02.class, "example.txt"). Handy in tests. */
+    public static String readInput(Class<? extends Day> dayClass, String fileName) {
+        Path path = Path.of("src", dayClass.getPackageName().replace('.', '/'), fileName);
+        try {
+            return Files.readString(path).stripTrailing();
+        } catch (IOException e) {
+            throw new java.io.UncheckedIOException("Could not read " + path.toAbsolutePath(), e);
+        }
+    }
+
     private static void time(String label, Function<String, Object> part, String input) {
         long start = System.nanoTime();
         Object answer = part.apply(input);
